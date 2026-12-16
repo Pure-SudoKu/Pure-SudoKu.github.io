@@ -4,70 +4,139 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Pure SudoKu</title>
+  <link rel="icon" type="image/png" href="./mascot.png" />
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --bg: #f6f8fc;
+      --card: rgba(255, 255, 255, 0.94);
       --text: #0f172a;
       --muted: #475569;
       --accent: #2563eb;
-      --border: #e2e8f0;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --border: rgba(148, 163, 184, 0.24);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f172a;
-        --card: #1e293b;
+        --bg: #0b1120;
+        --card: rgba(30, 41, 59, 0.9);
         --text: #f8fafc;
         --muted: #94a3b8;
         --accent: #60a5fa;
-        --border: #334155;
+        --accent-soft: rgba(96, 165, 250, 0.16);
+        --border: rgba(148, 163, 184, 0.18);
       }
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, var(--accent-soft), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.65;
+      padding: 32px 16px 48px;
     }
     .container {
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
+      max-width: 720px;
+      margin: 0 auto;
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
     }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mascot-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mascot {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      animation: floatOwl 3.8s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mascot-btn:hover .mascot { transform: scale(1.1) rotate(-6deg); }
+    .mascot-btn.hop .mascot { animation: hopOwl 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
     h1 {
-      margin-top: 0;
-      font-size: 1.9rem;
-    }
-    h2 {
-      margin-top: 28px;
-      font-size: 1.2rem;
-    }
-    p, li {
-      color: var(--muted);
-    }
-    a {
-      color: var(--accent);
+      margin: 0 0 4px;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
     }
     .meta {
-      font-size: 0.95rem;
+      margin: 0;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 26px;
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+    }
+    p, li { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .footer-nav {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    @keyframes floatOwl {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes hopOwl {
+      0% { transform: translateY(0) rotate(0); }
+      40% { transform: translateY(-10px) rotate(-8deg) scale(1.08); }
+      100% { transform: translateY(0) rotate(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .container, .mascot { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <article class="card">
-      <h1>Privacy Policy for Pure SudoKu</h1>
-      <p class="meta">Effective Date: December 17, 2026</p>
+      <div class="header">
+        <div class="mascot-btn" id="mascot" title="Pure SudoKu">
+          <img class="mascot" src="./mascot.png" alt="Pure SudoKu Owl Mascot" />
+        </div>
+        <div>
+          <h1>Privacy Policy</h1>
+          <p class="meta">Pure SudoKu &middot; Effective December 17, 2026</p>
+        </div>
+      </div>
 
       <p>
         Pure SudoKu (listed on the App Store as <strong>Pure SudoKu Offline</strong>) is designed to work
@@ -127,8 +196,22 @@
         <a href="mailto:puresudoku@protonmail.com">puresudoku@protonmail.com</a>.
       </p>
 
-      <p><a href="./index.html">&larr; Back to Pure SudoKu</a></p>
+      <div class="footer-nav">
+        <a href="./index.html">&larr; Home</a>
+        <a href="./support.html">Support</a>
+      </div>
     </article>
   </main>
+
+  <script>
+    (function () {
+      var m = document.getElementById("mascot");
+      m.addEventListener("click", function () {
+        m.classList.remove("hop");
+        void m.offsetWidth;
+        m.classList.add("hop");
+      });
+    })();
+  </script>
 </body>
 </html>

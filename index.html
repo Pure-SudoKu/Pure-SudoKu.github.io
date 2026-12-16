@@ -3,88 +3,232 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pure SudoKu</title>
+  <title>Pure SudoKu — Classic Offline Sudoku</title>
+  <link rel="icon" type="image/png" href="./mascot.png" />
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --bg: #f6f8fc;
+      --card: rgba(255, 255, 255, 0.92);
       --text: #0f172a;
       --muted: #475569;
       --accent: #2563eb;
-      --border: #e2e8f0;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --border: rgba(148, 163, 184, 0.24);
+      --pill-bg: #eff6ff;
+      --pill-text: #1d4ed8;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f172a;
-        --card: #1e293b;
+        --bg: #0b1120;
+        --card: rgba(30, 41, 59, 0.88);
         --text: #f8fafc;
         --muted: #94a3b8;
         --accent: #60a5fa;
-        --border: #334155;
+        --accent-soft: rgba(96, 165, 250, 0.16);
+        --border: rgba(148, 163, 184, 0.18);
+        --pill-bg: rgba(37, 99, 235, 0.22);
+        --pill-text: #93c5fd;
       }
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, var(--accent-soft), transparent 45%),
+        radial-gradient(circle at 80% 80%, var(--accent-soft), transparent 45%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding: 24px 16px;
     }
     .container {
-      max-width: 720px;
-      margin: 48px auto;
-      padding: 0 20px;
+      width: 100%;
+      max-width: 560px;
+      animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .card {
       background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+    .mascot-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mascot-aura {
+      position: absolute;
+      top: 10px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      filter: blur(12px);
+      animation: auraPulse 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .mascot {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      animation: floatOwl 3.8s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mascot-wrap:hover .mascot {
+      transform: scale(1.06) rotate(-4deg);
+    }
+    .mascot-wrap.hop .mascot {
+      animation: hopOwl 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mascot-pill {
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
     h1 {
-      margin-top: 0;
+      margin: 8px 0 10px;
       font-size: 2rem;
+      font-weight: 750;
+      letter-spacing: -0.025em;
     }
     p {
+      margin: 0 auto;
+      max-width: 420px;
       color: var(--muted);
+      font-size: 1rem;
+    }
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 28px;
+    }
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
     }
     .links {
       display: flex;
+      justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 24px;
     }
     a.button {
       display: inline-block;
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 11px 22px;
+      border-radius: 12px;
       background: var(--accent);
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
+    a.button:hover { transform: translateY(-1px); opacity: 0.94; }
     a.button.secondary {
       background: transparent;
       color: var(--accent);
-      border: 1px solid var(--accent);
+      border: 1px solid var(--border);
+    }
+    @keyframes floatOwl {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes hopOwl {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-16px) rotate(-8deg) scale(1.08); }
+      70% { transform: translateY(2px) rotate(5deg) scale(0.97); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .container, .mascot, .mascot-aura { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <section class="card">
+      <div class="mascot-wrap" id="mascot" title="Tap me!">
+        <div class="mascot-aura"></div>
+        <img class="mascot" src="./mascot.png" alt="Pure SudoKu Owl Mascot" />
+        <span class="mascot-pill" id="mascot-pill">100% Offline Ready</span>
+      </div>
+
       <h1>Pure SudoKu</h1>
       <p>
-        Classic offline Sudoku with Daily Challenges, Endless Journey stages, smart pencil notes,
-        and optional iCloud progress backup.
+        A calm, distraction-free Sudoku experience with Daily Challenges,
+        Endless Journey stages, smart pencil notes, and iCloud progress backup.
       </p>
+
+      <div class="features">
+        <span class="chip">No Forced Ads</span>
+        <span class="chip">Daily Challenges</span>
+        <span class="chip">Endless Journey</span>
+        <span class="chip">iCloud Sync</span>
+      </div>
+
       <div class="links">
         <a class="button" href="./support.html">Support</a>
         <a class="button secondary" href="./privacy.html">Privacy Policy</a>
       </div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      var phrases = [
+        "100% Offline Ready",
+        "No Forced Ads",
+        "Your Progress Stays Yours",
+        "Ready for Today's Grid?"
+      ];
+      var i = 0;
+      var wrap = document.getElementById("mascot");
+      var pill = document.getElementById("mascot-pill");
+      wrap.addEventListener("click", function () {
+        wrap.classList.remove("hop");
+        void wrap.offsetWidth;
+        wrap.classList.add("hop");
+        i = (i + 1) % phrases.length;
+        pill.textContent = phrases[i];
+      });
+    })();
+  </script>
 </body>
 </html>
